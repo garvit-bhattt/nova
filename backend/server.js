@@ -16,13 +16,19 @@ dotenv.config()
 
 const app = express()
 
-app.use(helmet())
 app.use(
   cors({
     origin: process.env.CORS_ORIGIN
-      ? process.env.CORS_ORIGIN.split(',')
+      ? process.env.CORS_ORIGIN.split(',').map((s) => s.trim())
       : ['http://localhost:3000'],
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  }),
+)
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
   }),
 )
 app.use(express.json())
