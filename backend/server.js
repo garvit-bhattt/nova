@@ -10,6 +10,7 @@ import authRoutes from './routes/authRoutes.js'
 import projectRoutes from './routes/projectRoutes.js'
 import serviceRoutes from './routes/serviceRoutes.js'
 import contactRoutes from './routes/contactRoutes.js'
+import statsRoutes from './routes/statsRoutes.js'
 
 dotenv.config()
 
@@ -41,6 +42,7 @@ app.use('/api/projects', projectRoutes)
 app.use('/api/services', serviceRoutes)
 app.use('/api/contacts', contactRoutes)
 app.use('/api/contact', contactRoutes)
+app.use('/api/stats', statsRoutes)
 
 app.get('/', (req, res) => {
   res.send('Nova Studio API is running...')
